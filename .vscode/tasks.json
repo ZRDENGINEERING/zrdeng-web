@@ -3,17 +3,12 @@
   "tasks": [
     {
       "label": "Export project points",
-      "type": "process",
-      "command": "ogr2ogr",
-      "args": [
-        "-f", "GeoJSON", "data/projects.geojson",
-        "GIS/PROJ_CLEAN/PROJ_CLEAN.shp",
-        "-select", "City,State",
-        "-lco", "RFC7946=YES",
-        "-lco", "COORDINATE_PRECISION=5",
-        "-overwrite"
-      ],
-      "options": { "cwd": "${workspaceFolder}" },
+      "type": "shell",
+      "command": "(if exist data\\projects.geojson del data\\projects.geojson) & ogr2ogr -f GeoJSON data\\projects.geojson GIS\\PROJ_CLEAN\\PROJ_CLEAN.shp -select City,State -lco RFC7946=YES -lco COORDINATE_PRECISION=5",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+      },
       "problemMatcher": []
     },
     {
