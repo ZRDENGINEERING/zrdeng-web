@@ -1,6 +1,6 @@
 :root {
   --bg: #0e0e0e;
-  --bg-2: #191919;
+  --bg-2: #0e0e0e;
   --text: #a8a8a8;
   --head: #ffffff;
   --link: #ffffff;
@@ -150,23 +150,38 @@ body.home { min-height: 100vh; overflow-x: hidden; }
 
 /* Software page */
 .intro { text-align: center; padding-top: 24px; padding-bottom: 8px; }
+/* Linear-style cards: whole card is the link, hairline border, soft lift on hover */
 .tools {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
   padding-top: 24px;
-  padding-bottom: 64px;
-  max-width: 1040px;
+  padding-bottom: 72px;
+  max-width: 1120px;
 }
 .tool {
-  background: var(--bg-2);
-  border: 1px solid #2a2a2a;
-  padding: 22px 24px;
+  display: flex; flex-direction: column;
+  min-height: 230px;
+  padding: 28px 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s, background .2s, transform .2s;
 }
-.tool h2 { font-size: 1.15rem; margin: 0 0 4px; }
-.tool .meta { font-size: 0.8rem; color: #777; margin: 0 0 12px; }
-.tool p { font-size: 0.9rem; }
+.tool:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transform: translateY(-2px);
+}
+.tool h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 6px; }
+.tool .meta { font-size: 0.78rem; color: #6f6f6f; margin: 0 0 16px; }
+.tool p { font-size: 0.92rem; color: #8f8f8f; margin: 0; }
 .tool .todo { color: #c9a227; font-style: italic; }
+.tool .go { margin-top: auto; padding-top: 24px; font-size: 0.8rem; color: #e8e8e8; }
+.tool:hover .go { color: #fff; }
 
 /* Contact */
 .contact { padding: 48px 0 40px; color: #e0e0e0; }
