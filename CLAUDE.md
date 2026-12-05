@@ -9,5 +9,5 @@ Company website for zrdeng.com (ZRD Engineering Group). One static page: `index.
 - Contact uses only mailto:/tel: links, with no form service.
 
 ## Hosting / DNS
-- Registrar: Porkbun. Hosting choice (Porkbun static hosting or GitHub Pages) still open.
-- Email is Microsoft 365 billed through GoDaddy (tenant NETORGFT10784680). Any DNS change must keep the MX, SPF (`include:secureserver.net`), autodiscover, DKIM selector1/2, msoid, lync/sip and DMARC records intact. Don't cancel the GoDaddy M365 plan when retiring the Website Builder plan.
+- Registrar and DNS: Porkbun. Hosting: GitHub Pages, repo `ZRDENGINEERING/zrdeng-web`, served from `main` /. The `CNAME` file must stay at the repo root. A records point to GitHub (185.199.108–111.153); `www` is a CNAME to `zrdengineering.github.io`.
+- Email is Microsoft 365, now managed directly by Microsoft (no longer through GoDaddy); the tenant name NETORGFT10784680 remains from the GoDaddy days. Any DNS change must keep the MX, SPF, autodiscover, DKIM selector1/2, msoid, lync/sip and DMARC records intact.
