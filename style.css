@@ -93,6 +93,26 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
 .maplibregl-popup-tip { border-top-color: #222 !important; border-bottom-color: #222 !important; }
 @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
 
+/* Software page */
+.intro { text-align: center; padding-top: 24px; padding-bottom: 8px; }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 64px;
+  max-width: 1040px;
+}
+.tool {
+  background: var(--bg-2);
+  border: 1px solid #2a2a2a;
+  padding: 22px 24px;
+}
+.tool h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.tool .meta { font-size: 0.8rem; color: #777; margin: 0 0 12px; }
+.tool p { font-size: 0.9rem; }
+.tool .todo { color: #c9a227; font-style: italic; }
+
 /* Contact */
 .contact { padding: 48px 0 40px; color: #e0e0e0; }
 .contact p { font-size: 0.9rem; margin: 0 0 1.4em; }
