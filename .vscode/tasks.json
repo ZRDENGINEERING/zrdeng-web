@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Export project points",
+      "type": "process",
+      "command": "ogr2ogr",
+      "args": [
+        "-f", "GeoJSON", "data/projects.geojson",
+        "GIS/PROJ_CLEAN/PROJ_CLEAN.shp",
+        "-select", "City,State",
+        "-lco", "RFC7946=YES",
+        "-lco", "COORDINATE_PRECISION=5",
+        "-overwrite"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Preview site (http://localhost:8000)",
+      "type": "process",
+      "command": "python",
+      "args": ["-m", "http.server", "8000"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

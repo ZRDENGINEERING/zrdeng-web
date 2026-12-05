@@ -6,6 +6,7 @@
 <title>ZRD Engineering Group | Water Resources &amp; Land Development | San Antonio, TX</title>
 <meta name="description" content="ZRD Engineering Group: civil engineering consulting in water resources, H&amp;H and flood protection, FEMA mapping and land development. San Antonio, Texas. Texas Firm F-22886.">
 <link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -83,6 +84,11 @@
   </div>
 </section>
 
+<section class="projects">
+  <h2 class="section-title">Project Locations</h2>
+  <div id="project-map" class="wrap-map" role="img" aria-label="Map of ZRD project locations"></div>
+</section>
+
 </main>
 
 <footer class="contact">
@@ -99,6 +105,9 @@
     <p class="copy">Copyright &copy; 2026 ZRD ENGINEERING GROUP - All Rights Reserved.</p>
   </div>
 </footer>
+
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="js/map.js"></script>
 
 </body>
 </html>
