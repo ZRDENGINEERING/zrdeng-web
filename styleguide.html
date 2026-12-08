@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Guide | ZRD Engineering Group</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+<!-- Icon candidates, loaded from CDN for this preview only. The chosen set gets vendored like MapLibre. -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  /* Proposed tokens (not yet applied to the rest of the site) */
+  .sg {
+    --zrd-bg: #0e0e0e;
+    --zrd-red: #c81616;
+    --zrd-highlight: #e0a43a;
+    --zrd-gray: #5a5958;
+    --zrd-text-hi: #f7f8f8;
+    --zrd-text: #d1d2d4;
+    --zrd-text-lo: #a8a8a8;
+    --zrd-line: rgba(255, 255, 255, 0.08);
+    color: var(--zrd-text);
+    max-width: 1120px; margin: 0 auto; padding: 40px 32px 80px;
+  }
+  .sg h1 { color: var(--zrd-text-hi); font-weight: 500; font-size: 2rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sg h2 { color: var(--zrd-text-hi); font-weight: 500; font-size: 1.15rem; margin: 56px 0 6px; }
+  .sg .lead { color: var(--zrd-text-lo); margin: 0 0 8px; }
+  .sg .note { color: #8a8a8a; font-size: 0.85rem; margin: 0 0 18px; max-width: 760px; }
+  .sg code { color: var(--zrd-text-hi); font-size: 0.85em; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .sw { border: 1px solid var(--zrd-line); border-radius: 12px; overflow: hidden; }
+  .sw .chip { height: 92px; display: flex; align-items: flex-end; padding: 10px 12px; font-size: 0.8rem; }
+  .sw .info { padding: 10px 12px 12px; font-size: 0.78rem; line-height: 1.5; }
+  .sw .info b { color: var(--zrd-text-hi); font-weight: 600; display: block; }
+  .sw .info span { color: #8a8a8a; }
+  .warn { color: var(--zrd-highlight) !important; }
+
+  .type-row { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: baseline;
+              padding: 14px 0; border-bottom: 1px solid var(--zrd-line); }
+  .type-row .lbl { font-size: 0.75rem; color: var(--zrd-text-lo); }
+
+  .comp { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .b { display: inline-block; padding: 11px 22px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+       letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid transparent; }
+  .b-red { background: var(--zrd-red); color: #fff; }
+  .b-red:hover { background: #a91212; color: #fff; }
+  .b-ghost { border-color: var(--zrd-line); color: var(--zrd-text-hi); background: rgba(255,255,255,0.03); }
+  .b-ghost:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+  .b-white { background: #f7f8f8; color: #0e0e0e; }
+  .tag { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 10px;
+         border-radius: 999px; border: 1px solid var(--zrd-line); color: var(--zrd-text); }
+  .tag.red { border-color: rgba(200,22,22,0.5); color: #ff6b6b; }
+  .link-red { color: var(--zrd-text-hi); text-decoration: none; border-bottom: 1px solid var(--zrd-red); }
+
+  .icon-sets { display: grid; gap: 16px; }
+  .iset { border: 1px solid var(--zrd-line); border-radius: 14px; padding: 20px 22px;
+          background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); }
+  .iset header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .iset header b { color: var(--zrd-text-hi); font-weight: 500; font-size: 1rem; }
+  .iset header span { font-size: 0.78rem; color: #8a8a8a; }
+  .irow { display: flex; flex-wrap: wrap; gap: 22px; color: var(--zrd-text); }
+  .irow > * { font-size: 26px; width: 26px; height: 26px; }
+  .irow.red { color: var(--zrd-red); margin-top: 14px; }
+  .irow svg { width: 26px; height: 26px; stroke-width: 1.5; }
+</style>
+</head>
+<body class="sub">
+
+<header class="bar">
+  <a href="index.html" class="bar-brand"><img src="img/logo.svg" alt="ZRD Engineering Group" width="1022" height="340"></a>
+  <nav class="site-nav">
+    <a href="services.html">Services</a>
+    <a href="technology.html">Technology</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="sg">
+  <h1>Style Guide</h1>
+  <p class="lead">Draft, dev branch only. Not linked from the site.</p>
+
+  <!-- COLORS -->
+  <h2>Color</h2>
+  <p class="note">Contrast ratios are against the #0E0E0E background. WCAG asks for 4.5:1 for body text, 3:1 for large text and UI shapes.</p>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#0e0e0e;color:#d1d2d4;border-bottom:1px solid rgba(255,255,255,.08)">Background</div>
+      <div class="info"><b>#0E0E0E</b><span>Primary · page background</span></div></div>
+    <div class="sw"><div class="chip" style="background:#c81616;color:#fff">Accent</div>
+      <div class="info"><b>#C81616</b><span>Primary · accent, buttons, highlights<br>3.3:1 on bg · white text on it 5.9:1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#e0a43a;color:#0e0e0e">Highlight</div>
+      <div class="info"><b>#E0A43A</b><span>Secondary · notes, placeholders, callouts<br>8.8:1 on bg</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5a5958;color:#f7f8f8">Surface</div>
+      <div class="info"><b>#5A5958</b><span>Primary · borders, dividers, inactive UI<br>2.8:1 on bg</span></div></div>
+    <div class="sw"><div class="chip" style="background:#f7f8f8;color:#0e0e0e">Text high</div>
+      <div class="info"><b>#F7F8F8</b><span>Font · headings, nav, active<br>18.6:1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#d1d2d4;color:#0e0e0e">Text</div>
+      <div class="info"><b>#D1D2D4</b><span>Font · body copy<br>13.0:1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#a8a8a8;color:#0e0e0e">Text low</div>
+      <div class="info"><b>#A8A8A8</b><span>Font · captions, meta<br>8.1:1</span></div></div>
+  </div>
+
+  <!-- TYPE -->
+  <h2>Type</h2>
+  <p class="note">Current stack: Open Sans if installed, otherwise Segoe UI / system font. Option: self-host Inter (open source, the face Linear uses) for the same look on every device.</p>
+  <div class="type-row"><span class="lbl">Display · 2rem / 500</span><span style="font-size:2rem;font-weight:500;color:#f7f8f8;letter-spacing:-.01em">Water Resources &amp; Land Development</span></div>
+  <div class="type-row"><span class="lbl">Heading · 1.2rem / 500</span><span style="font-size:1.2rem;font-weight:500;color:#f7f8f8">HydroExplorer</span></div>
+  <div class="type-row"><span class="lbl">Body · 0.92rem / 400</span><span style="font-size:.92rem">Hydraulic and hydrologic modeling, floodplain analysis and drainage design for public and private clients across Texas.</span></div>
+  <div class="type-row"><span class="lbl">Nav / label · 0.72rem caps</span><span style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a">Services &nbsp; Technology &nbsp; Contact</span> <span style="font-size:.75rem;color:#595959">&nbsp; #8A8A8A, white on hover</span></div>
+  <div class="type-row"><span class="lbl">Meta · 0.78rem</span><span style="font-size:.78rem;color:#a8a8a8">C# · Open source</span></div>
+
+  <!-- COMPONENTS -->
+  <h2>Components</h2>
+  <p class="note">Red used sparingly: one primary action per screen, plus small accents.</p>
+  <div class="comp">
+    <a class="b b-red" href="#">Drop us a line</a>
+    <a class="b b-ghost" href="#">View on GitHub &rarr;</a>
+    <a class="b b-white" href="#">Download</a>
+    <span class="tag">Civil 3D</span>
+    <span class="tag red">New</span>
+    <a class="link-red" href="#">Text link</a>
+  </div>
+
+  <!-- ICONS -->
+  <h2>Icons: open-source candidates</h2>
+  <p class="note">All three are free for commercial use. Same 14 subjects in each, shown in body color and then in accent red. Thin-line styles suit the Linear look.</p>
+  <div class="icon-sets">
+
+    <div class="iset">
+      <header><b>Lucide</b><span>ISC license · ~1,600 icons · 1.5 px line, rounded · lucide.dev</span></header>
+      <div class="irow" id="lucide-row"></div>
+      <div class="irow red" id="lucide-row-red"></div>
+    </div>
+
+    <div class="iset">
+      <header><b>Phosphor (Light weight)</b><span>MIT · ~1,500 icons × 6 weights · phosphoricons.com</span></header>
+      <div class="irow" id="ph-row"></div>
+      <div class="irow red" id="ph-row-red"></div>
+    </div>
+
+    <div class="iset">
+      <header><b>Tabler</b><span>MIT · ~5,900 icons (most engineering subjects) · 2 px line · tabler.io/icons</span></header>
+      <div class="irow" id="ti-row"></div>
+      <div class="irow red" id="ti-row-red"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <a href="index.html" class="sf-logo"><img src="img/logo.svg" alt="ZRD Engineering Group" width="1022" height="340"></a>
+  <p class="sf-tag">Water Resources &middot; Land Development &middot; Technology</p>
+  <ul class="sf-list">
+    <li>&copy; Copyright 2026</li>
+    <li>ZRD ENGINEERING GROUP. All Rights Reserved.</li>
+    <li>Texas Firm F-22886</li>
+    <li>San Antonio, Texas</li>
+  </ul>
+  <ul class="sf-list">
+    <li><a href="mailto:frankd@zrdeng.com">frankd@zrdeng.com</a></li>
+    <li><a href="tel:+12107015927">(210) 701-5927</a></li>
+    <li><a href="https://www.linkedin.com/in/frank-desroches-p-e-cfm-b5762722/" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <a class="sf-cta" href="contact.html">Contact us &rarr;</a>
+</footer>
+
+<script>
+  // Same subjects in each set: water, waves, map, layers, terrain, ruler, code, download, building, cpu, route, cube, branch, gauge
+  const sets = {
+    lucide: ['droplet','waves','map','layers','mountain','ruler','code','download','building-2','cpu','route','box','git-branch','gauge'],
+    ph:     ['drop','waves','map-trifold','stack','mountains','ruler','code','download-simple','buildings','cpu','path','cube','git-branch','gauge'],
+    ti:     ['droplet','ripple','map','stack-2','mountain','ruler','code','download','building','cpu','route','box','git-branch','gauge']
+  };
+  for (const suffix of ['', '-red']) {
+    document.getElementById('lucide-row' + suffix).innerHTML = sets.lucide.map(n => `<i data-lucide="${n}" title="${n}"></i>`).join('');
+    document.getElementById('ph-row' + suffix).innerHTML = sets.ph.map(n => `<i class="ph-light ph-${n}" title="${n}"></i>`).join('');
+    document.getElementById('ti-row' + suffix).innerHTML = sets.ti.map(n => `<i class="ti ti-${n}" title="${n}"></i>`).join('');
+  }
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

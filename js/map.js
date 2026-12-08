@@ -12,7 +12,7 @@
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
   map.once('style.load', async () => {
-    const data = await (await fetch('data/projects.geojson')).json();
+    const data = await (await fetch('data/projects.geojson', { cache: 'no-cache' })).json();
     data.features = data.features.filter(f => f.geometry);
 
     map.addSource('projects', { type: 'geojson', data });
@@ -21,10 +21,10 @@
       type: 'circle',
       source: 'projects',
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4, 8, 7],
-        'circle-color': '#4fb3d9',
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 2.5, 8, 4.5],
+        'circle-color': '#c81616',
         'circle-opacity': 0.85,
-        'circle-stroke-color': '#ffffff',
+        'circle-stroke-color': '#8a8a8a',
         'circle-stroke-width': 1
       }
     });
