@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology | ZRD Engineering Group</title>
+<meta name="description" content="Engineering software and tools by ZRD Engineering Group: HEC-RAS / HEC-HMS data tools, Civil 3D utilities and GIS scripts.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub">
+
+<header class="bar">
+  <a href="index.html" class="bar-brand"><img src="img/logo.svg" alt="ZRD Engineering Group" width="1022" height="340"></a>
+  <nav class="site-nav">
+    <a href="services.html">Services</a>
+    <a href="technology.html">Technology</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="sw-layout">
+
+<aside class="sw-side">
+  <p class="side-label">Live &middot; Lidar to surface</p>
+  <canvas id="lidar-demo" aria-label="Animation: lidar points scanned, triangulated into a TIN and hillshaded"></canvas>
+  <dl class="side-stats">
+    <dt>Stage</dt><dd id="lidar-stage">Scanning</dd>
+    <dt>Points</dt><dd id="lidar-pts">0</dd>
+    <dt>Triangles</dt><dd id="lidar-tris">0</dd>
+  </dl>
+</aside>
+
+<div class="sw-main">
+
+<section class="intro">
+  <h1 class="section-title left">Software &amp; Tools</h1>
+  <p>Tools built for our own H&amp;H modeling, GIS and CADD work. Collaboration welcome!</p>
+</section>
+
+<section class="tools">
+
+  <article class="tool">
+    <div class="tool-shot"><img src="img/ZRDCivil3D.png" alt="ZRD Toolbox palette in Civil 3D" width="570" height="840"></div>
+    <h2>ZRD Toolbox</h2>
+    <p class="meta">Civil 3D</p>
+    <p class="todo">Description to come.</p>
+  </article>
+
+  <article class="tool">
+    <div class="tool-shot"><img src="img/zrdhnh.png" alt="ZRDHnH project panel" width="645" height="738"></div>
+    <h2>ZRDHnH</h2>
+    <p class="meta">H&amp;H / GIS</p>
+    <p class="todo">Description to come.</p>
+  </article>
+
+  <a class="tool" href="https://github.com/ZRDENGINEERING/HydroExplorer" rel="noopener">
+    <h2>HydroExplorer</h2>
+    <p class="meta">C# &middot; Open source</p>
+    <p>Hydraulic and hydrologic (HEC-RAS / HEC-HMS) model data explorer.</p>
+    <span class="go">View on GitHub &rarr;</span>
+  </a>
+
+  <a class="tool" href="https://github.com/ZRDENGINEERING/SurfaceMgr" rel="noopener">
+    <h2>SurfaceMgr</h2>
+    <p class="meta">C# &middot; Open source</p>
+    <p class="todo">Description to come.</p>
+    <span class="go">View on GitHub &rarr;</span>
+  </a>
+
+  <a class="tool" href="https://github.com/ZRDENGINEERING/crossr" rel="noopener">
+    <h2>crossr</h2>
+    <p class="meta">Python &middot; Open source</p>
+    <p class="todo">Description to come.</p>
+    <span class="go">View on GitHub &rarr;</span>
+  </a>
+
+</section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <a href="index.html" class="sf-logo"><img src="img/logo.svg" alt="ZRD Engineering Group" width="1022" height="340"></a>
+  <p class="sf-tag">Water Resources &middot; Land Development &middot; Technology</p>
+  <ul class="sf-list">
+    <li>&copy; Copyright 2026</li>
+    <li>ZRD ENGINEERING GROUP. All Rights Reserved.</li>
+    <li>Texas Firm F-22886</li>
+    <li>San Antonio, Texas</li>
+  </ul>
+  <ul class="sf-list">
+    <li><a href="mailto:frankd@zrdeng.com">frankd@zrdeng.com</a></li>
+    <li><a href="tel:+12107015927">(210) 701-5927</a></li>
+    <li><a href="https://www.linkedin.com/in/frank-desroches-p-e-cfm-b5762722/" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <a class="sf-cta" href="contact.html">Contact us &rarr;</a>
+</footer>
+
+<script src="js/lidar.js"></script>
+
+</body>
+</html>

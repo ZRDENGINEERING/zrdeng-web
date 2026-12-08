@@ -4,6 +4,8 @@
   --text: #a8a8a8;
   --head: #ffffff;
   --link: #ffffff;
+  --accent: #c81616;
+  --highlight: #e0a43a;
   --wrap: 1200px;
 }
 
@@ -30,7 +32,7 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
 
 /* Shared nav links (Zara-style: small, uppercase, spaced) */
 .site-nav a {
-  color: #e8e8e8;
+  color: #8a8a8a;
   text-decoration: none;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -75,9 +77,27 @@ body.home { min-height: 100vh; overflow-x: hidden; }
   padding: 18px 32px;
   background: linear-gradient(180deg, #050505, #141414);
 }
-.bar-brand img { height: 42px; width: auto; }
-.foot { text-align: center; padding: 32px 24px 40px; color: #8a8a8a; font-size: 0.8rem; border-top: 1px solid #1f1f1f; }
-.foot p { margin: 0.3em 0; }
+.bar-brand img { height: 56px; width: auto; }
+/* Shared footer (all pages): plain black, gray info text, amber contact link */
+.site-foot {
+  margin-top: 72px;
+  padding: 48px 6vw 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #a8a8a8;
+}
+body.home .site-foot { margin-top: 0; }
+.sf-logo img { width: 220px; }
+.sf-tag { margin: 12px 0 24px; color: #a8a8a8; font-size: 0.78rem; letter-spacing: 0.06em; }
+.sf-list { list-style: none; margin: 0 0 20px; padding: 0; }
+.sf-list li { font-size: 0.85rem; line-height: 1.9; }
+.sf-list a { color: #a8a8a8; text-decoration: none; }
+.sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sf-cta {
+  display: inline-block; margin-top: 8px;
+  color: var(--highlight); font-size: 0.95rem; font-style: italic; text-decoration: none;
+}
+.sf-cta:hover { color: #f0bd5e; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .site-foot { padding: 40px 24px 48px; } }
 
 /* Four cards */
 .cards {
@@ -145,7 +165,7 @@ body.home { min-height: 100vh; overflow-x: hidden; }
   .site-nav a { margin-left: 16px; }
   .hero-words a { display: inline-block; margin: 0 18px 8px 0; }
   .bar { padding: 14px 18px; }
-  .bar-brand img { height: 32px; }
+  .bar-brand img { height: 42px; }
 }
 
 /* Software page */
@@ -177,11 +197,64 @@ body.home { min-height: 100vh; overflow-x: hidden; }
   transform: translateY(-2px);
 }
 .tool h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 6px; }
-.tool .meta { font-size: 0.78rem; color: #6f6f6f; margin: 0 0 16px; }
+.tool .meta { font-size: 0.78rem; color: #8a8a8a; margin: 0 0 16px; }
 .tool p { font-size: 0.92rem; color: #8f8f8f; margin: 0; }
-.tool .todo { color: #c9a227; font-style: italic; }
+.tool .todo { color: var(--highlight); font-style: italic; }
 .tool .go { margin-top: auto; padding-top: 24px; font-size: 0.8rem; color: #e8e8e8; }
 .tool:hover .go { color: #fff; }
+.tool { overflow: hidden; }
+/* Screenshot bleeds to the card edges; tall shots show the top and fade out */
+.tool-shot {
+  margin: 0 0 22px;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #161616;
+}
+
+/* Software page: left sidebar with the live demo */
+.sw-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 32px 32px 0;
+}
+.sw-side { position: sticky; top: 24px; align-self: start; }
+.side-label {
+  margin: 0 0 10px; color: #8a8a8a;
+  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.side-label::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  vertical-align: 1px;
+}
+#lidar-demo {
+  display: block; width: 100%; height: 360px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.side-stats {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
+  margin: 14px 2px 0; font-size: 0.78rem;
+}
+.side-stats dt { color: #8a8a8a; }
+.side-stats dd { margin: 0; color: #e8e8e8; text-align: right; font-variant-numeric: tabular-nums; }
+.sw-main .intro { text-align: left; padding-top: 0; }
+.sw-main .tools { max-width: none; padding-top: 16px; }
+@media (max-width: 900px) {
+  .sw-layout { grid-template-columns: 1fr; padding: 24px 18px 0; }
+  .sw-side { position: static; }
+  #lidar-demo { height: 220px; }
+}
+.tool-shot img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top;
+  -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent);
+          mask-image: linear-gradient(180deg, #000 65%, transparent);
+}
 
 /* Contact */
 .contact { padding: 48px 0 40px; color: #e0e0e0; }
@@ -199,7 +272,13 @@ body.home { min-height: 100vh; overflow-x: hidden; }
   text-transform: uppercase;
 }
 .btn:hover { background: #ddd; color: #111; }
-.copy { color: #777; font-size: 0.8rem !important; }
+.copy { color: #8a8a8a; font-size: 0.8rem !important; }
+
+/* Visible only to screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 /* Smaller screens */
 @media (max-width: 900px) {
