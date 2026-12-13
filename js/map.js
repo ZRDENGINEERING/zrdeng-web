@@ -21,16 +21,16 @@
       type: 'circle',
       source: 'projects',
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4, 8, 7],
-        'circle-color': '#4fb3d9',
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 2.5, 8, 4.5],
+        'circle-color': '#c81616',
         'circle-opacity': 0.85,
-        'circle-stroke-color': '#ffffff',
+        'circle-stroke-color': '#8a8a8a',
         'circle-stroke-width': 1
       }
     });
 
-    const bounds = new maplibregl.LngLatBounds();
-    data.features.forEach(f => bounds.extend(f.geometry.coordinates));
+    // Open framed on Texas (zoom out to see the other states)
+    const bounds = [[-106.65, 25.84], [-93.51, 36.5]];
     map.fitBounds(bounds, { padding: 40, duration: 0 });
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });

@@ -1,6 +1,5 @@
 :root {
   --bg: #0e0e0e;
-  --bg-2: #191919;
   --text: #a8a8a8;
   --head: #ffffff;
   --link: #ffffff;
@@ -18,6 +17,10 @@ body {
   line-height: 1.55;
 }
 
+/* Footer sits at the bottom of the window even when the page is short */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > main { flex: 1 0 auto; width: 100%; }
+
 img { max-width: 100%; height: auto; display: block; }
 
 a { color: var(--link); }
@@ -25,12 +28,9 @@ a:hover { color: #cfcfcf; }
 
 h1, h2, h3 { color: var(--head); font-weight: 600; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-.narrow { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+.wrap { margin: 0 auto; padding: 0 48px; }  /* full page width */
+.narrow { max-width: 848px; padding: 0 48px; }  /* left-aligned with the cards */
 
-/* Logo header */
-.top { padding: 28px 24px 8px; text-align: center; }
-.logo { width: 340px; max-width: 70%; margin: 0 auto; }
 
 /* Four cards */
 .cards {
@@ -39,50 +39,56 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   gap: 32px;
   padding-top: 36px;
   padding-bottom: 56px;
-  max-width: 1040px;
 }
 .card { text-align: center; }
 .card img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
-.card h2 { font-size: 1.05rem; margin: 18px 0 14px; }
+.card h2 { font-size: 1.05rem; margin: 18px 0 0; }
 .card p { font-size: 0.85rem; margin: 0 0 1.2em; }
 
+/* H&H details hidden until Read more is clicked (js/cards.js) */
+.services-body.collapsed { display: none; }
+.card-text { margin-top: 12px; }
+.services .section-title { text-align: left; }
+.services .read-more { display: block; margin: -26px 0 0; }
+.services .read-more[aria-expanded="true"] { margin-top: 20px; }
+.read-more {
+  background: none; border: 0; padding: 0 0 4px; cursor: pointer;
+  color: #6e6e6e; font: inherit; font-size: 0.72rem; letter-spacing: 0.04em;
+}
+.read-more:hover { color: #cfcfcf; }
+.read-more .arrow { display: inline-block; transition: transform 0.2s; }
+.read-more[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+
 /* Services */
-.services { background: var(--bg-2); padding: 56px 0 48px; }
+.services { padding: 24px 0 48px; }
 .section-title {
   text-align: center;
   font-size: 1.6rem;
   font-weight: 400;
   margin: 0 0 28px;
 }
-.section-title::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 1px;
-  background: #555;
-  margin: 18px auto 0;
-}
 .section-title.left { text-align: left; }
-.section-title.left::after { margin-left: 0; }
 .services h3 { font-size: 0.95rem; margin: 28px 0 12px; }
 .services ul { margin: 0; padding-left: 1.6em; }
 .services li { font-size: 0.9rem; margin-bottom: 2px; }
 .services p { font-size: 0.9rem; }
 
-/* Project map */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: end;
+/* Header: blacker band, about an inch tall, logo left, nav right */
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 96px; padding: 0 48px;
+  background: #050505; border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.map-label {
-  color: #fff; font-weight: 600; font-size: 0.85rem !important;
-  margin: 0 0 8px !important;
+.bar-brand img { height: 50px; width: auto; }
+.site-nav span {
+  color: #8a8a8a;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; margin-left: 26px;
 }
+
+/* Project map: in the footer, right side */
 #project-map {
   width: 100%;
-  height: 440px;
+  height: 260px;
   border: 1px solid #2a2a2a;
 }
 .maplibregl-popup-content {
@@ -90,30 +96,48 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   font: 600 0.85rem "Open Sans", "Segoe UI", system-ui, sans-serif;
   padding: 6px 10px; border-radius: 4px;
 }
+/* Map zoom buttons: light gray instead of white */
+.maplibregl-ctrl-group:not(:empty) { background: #5a5958; }
+.maplibregl-ctrl-group button + button { border-top-color: #444; }
+.maplibregl-ctrl-group button:not(:disabled):hover { background-color: #6e6e6e; }
+/* Map attribution: keep it, but dim */
+.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(14,14,14,0.7) !important; color: #555; }
+.maplibregl-ctrl-attrib a { color: #555 !important; }
+.maplibregl-ctrl-attrib-button { filter: invert(1) brightness(0.35); background-color: transparent !important; }
 .maplibregl-popup-tip { border-top-color: #222 !important; border-bottom-color: #222 !important; }
-@media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
 
-/* Contact */
-.contact { padding: 48px 0 40px; color: #e0e0e0; }
-.contact p { font-size: 0.9rem; margin: 0 0 1.4em; }
-.btn {
-  display: inline-block;
-  margin: 6px 0 28px;
-  padding: 12px 24px;
-  background: #fff;
-  color: #111;
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+
+/* Footer: blacker band. Left: firm and contact. Right: contact link and copyright */
+.site-foot {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+  margin-top: 56px; padding: 48px 48px 56px;
+  background: #050505; border-top: 1px solid rgba(255,255,255,0.06);
 }
-.btn:hover { background: #ddd; color: #111; }
-.copy { color: #777; font-size: 0.8rem !important; }
+.sf-right { text-align: right; flex: 0 1 460px; }
+/* Map fills the footer height (top of firm name to bottom of copyright) */
+.sf-right { align-self: stretch; display: flex; }
+.sf-right #project-map { height: auto; min-height: 260px; }
+.sf-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.sf-list li { font-size: 0.85rem; line-height: 1.9; }
+.sf-list li.sf-label { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f7f8f8; }
+.sf-list a { color: var(--text); text-decoration: none; }
+.sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sf-cta { display: inline-block; margin-top: 8px; color: #e0a43a; font-size: 0.95rem; font-style: italic; text-decoration: none; }
+.sf-cta:hover { color: #f0bd5e; text-decoration: underline; text-underline-offset: 4px; }
+.sf-copy { margin: 40px 0 0; font-size: 0.75rem; color: #8a8a8a; }
 
 /* Smaller screens */
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .bar { height: 72px; padding: 0 24px; }
+  .bar-brand img { height: 36px; }
+  .site-nav span { margin-left: 16px; }
+  .wrap { padding: 0 24px; }
+  .site-foot { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
+  .sf-right { text-align: left; flex-basis: auto; width: 100%; }
+  .narrow { padding: 0 24px; }
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: 1fr; max-width: 420px; }
