@@ -105,11 +105,11 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   .cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
-  /* Phones: topics drop to one line under the logo */
+  /* Phones: topics drop to one line under the logo, right-aligned */
   .bar { height: auto; padding: 16px 24px 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
   .bar-brand img { height: 36px; }
-  .site-nav { white-space: nowrap; }
-  .site-nav span { margin: 0 14px 0 0; font-size: 0.62rem; letter-spacing: 0.1em; }
+  .site-nav { white-space: nowrap; align-self: flex-end; }
+  .site-nav span { margin: 0 0 0 12px; font-size: 0.56rem; letter-spacing: 0.08em; }
   .wrap { padding: 0 24px; }
   .site-foot { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
   .narrow { padding: 0 24px; }
