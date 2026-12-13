@@ -85,38 +85,12 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; margin-left: 26px;
 }
 
-/* Project map: in the footer, right side */
-#project-map {
-  width: 100%;
-  height: 260px;
-  border: 1px solid #2a2a2a;
-}
-.maplibregl-popup-content {
-  background: #222; color: #fff;
-  font: 600 0.85rem "Open Sans", "Segoe UI", system-ui, sans-serif;
-  padding: 6px 10px; border-radius: 4px;
-}
-/* Map zoom buttons: light gray instead of white */
-.maplibregl-ctrl-group:not(:empty) { background: #5a5958; }
-.maplibregl-ctrl-group button + button { border-top-color: #444; }
-.maplibregl-ctrl-group button:not(:disabled):hover { background-color: #6e6e6e; }
-/* Map attribution: keep it, but dim */
-.maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(14,14,14,0.7) !important; color: #555; }
-.maplibregl-ctrl-attrib a { color: #555 !important; }
-.maplibregl-ctrl-attrib-button { filter: invert(1) brightness(0.35); background-color: transparent !important; }
-.maplibregl-popup-tip { border-top-color: #222 !important; border-bottom-color: #222 !important; }
-
-
-/* Footer: blacker band. Left: firm and contact. Right: contact link and copyright */
+/* Footer: blacker band with firm and contact details */
 .site-foot {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
   margin-top: 56px; padding: 48px 48px 56px;
   background: #050505; border-top: 1px solid rgba(255,255,255,0.06);
 }
-.sf-right { text-align: right; flex: 0 1 460px; }
-/* Map fills the footer height (top of firm name to bottom of copyright) */
-.sf-right { align-self: stretch; display: flex; }
-.sf-right #project-map { height: auto; min-height: 260px; }
 .sf-list { list-style: none; margin: 0 0 18px; padding: 0; }
 .sf-list li { font-size: 0.85rem; line-height: 1.9; }
 .sf-list li.sf-label { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f7f8f8; }
@@ -131,14 +105,15 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   .cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
-  .bar { height: 72px; padding: 0 24px; }
+  /* Phones: topics drop to one line under the logo */
+  .bar { height: auto; padding: 16px 24px 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
   .bar-brand img { height: 36px; }
-  .site-nav span { margin-left: 16px; }
+  .site-nav { white-space: nowrap; }
+  .site-nav span { margin: 0 14px 0 0; font-size: 0.62rem; letter-spacing: 0.1em; }
   .wrap { padding: 0 24px; }
   .site-foot { flex-direction: column; align-items: flex-start; padding: 40px 24px; }
-  .sf-right { text-align: left; flex-basis: auto; width: 100%; }
   .narrow { padding: 0 24px; }
 }
 @media (max-width: 520px) {
-  .cards { grid-template-columns: 1fr; max-width: 420px; }
+  .cards { grid-template-columns: 1fr; }
 }
