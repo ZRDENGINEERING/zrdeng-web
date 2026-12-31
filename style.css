@@ -190,7 +190,17 @@ a.tool:hover {
   .wrap { padding: 0 24px; }
   .site-foot { flex-direction: column; align-items: flex-start; padding: 16px 24px; }
   .narrow { padding: 0 24px; }
-  .page { padding-top: 32px; }
+  /* Technology page on phones: tighter title, intro and cards */
+  .page { padding-top: 24px; }
+  .page .section-title { font-size: 1.35rem; margin-bottom: 20px; }
+  .page .section-title::after { margin-top: 12px; }
+  .lede { font-size: 0.86rem; margin-bottom: 20px; }
+  .tools { gap: 12px; padding-bottom: 24px; }
+  .tool { min-height: 0; padding: 16px 18px; }
+  .tool .meta { margin-bottom: 8px; }
+  .tool .go { padding-top: 10px; }
+  .tool-shot { height: 120px; margin-top: 12px; }
+  .tool-live { height: 130px; margin-top: 12px; }
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: 1fr; }
