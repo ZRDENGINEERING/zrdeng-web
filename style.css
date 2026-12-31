@@ -171,6 +171,7 @@ a.tool:hover {
 /* LinkedIn logo (gray, white on hover) */
 .sf-icon { display: inline-block; padding-top: 4px; }
 .sf-icon svg { display: block; }
+.sf-icon + .sf-icon { margin-left: 14px; }  /* GitHub next to LinkedIn */
 .sf-list a.sf-icon:hover { color: #fff; }
 .sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .sf-cta { display: inline-block; margin-top: 2px; color: #e0a43a; font-size: 0.95rem; font-style: italic; text-decoration: none; }
