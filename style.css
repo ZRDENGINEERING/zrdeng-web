@@ -194,7 +194,7 @@ a.tool:hover {
 .tool .meta { font-size: 0.7rem; color: var(--muted); margin: 0 0 12px; }
 .tool p { font-size: 0.82rem; color: #8f8f8f; margin: 0; }
 .tool .todo { color: var(--highlight); font-style: italic; }
-.tool .go { margin-top: auto; padding-top: 16px; font-size: 0.74rem; color: #e8e8e8; }
+.tool .go { margin-top: auto; padding-top: 16px; font-size: 0.74rem; font-style: italic; color: #9a9a9a; }
 .tool:hover .go { color: #fff; }
 /* Screenshot inset in the card; tall shots show the top and fade out */
 .tool-shot {
