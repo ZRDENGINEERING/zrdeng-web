@@ -119,6 +119,10 @@ body.home .site-foot { margin-top: 32px; }
 .sf-left .sf-list:last-child { margin-bottom: 0; }
 .sf-list li { line-height: 1.9; }
 .sf-list a { color: var(--text); text-decoration: none; }
+/* LinkedIn logo (gray, white on hover) */
+.sf-icon { display: inline-block; padding-top: 4px; }
+.sf-icon svg { display: block; }
+.sf-list a.sf-icon:hover { color: #fff; }
 .sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .sf-cta {
   display: inline-block; margin-top: 8px;
@@ -145,76 +149,60 @@ body.home .site-foot { margin-top: 32px; }
 .services p { font-size: 0.9rem; max-width: 800px; }
 
 /* ---------- Technology ---------- */
-.sw-layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px;
+.gh-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; }
+.gh-link svg { display: block; }
+/* Live lidar demo inside the SurfaceMgr card (js/lidar.js) */
+.tool-live {
+  position: relative; margin: 14px 0 0; height: 140px; overflow: hidden;
+  border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.06); background: #161616;
 }
-/* Left sidebar with the live lidar demo */
-.sw-side { position: sticky; top: 24px; align-self: start; }
-.side-label {
-  margin: 0 0 10px; color: var(--muted);
-  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+#lidar-demo { display: block; width: 100%; height: 100%; }
+/* Dark bands top and bottom so the overlay text reads over light terrain */
+.tool-live::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 22%, transparent 78%, rgba(0,0,0,0.55));
 }
-.side-label::before {
-  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px;
+.tool-live .live-label, .tool-live .live-stats {
+  position: absolute; left: 9px; font-size: 0.58rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #cfcfcf; text-shadow: 0 1px 3px #000; pointer-events: none; z-index: 1;
+}
+.tool-live .live-label { top: 8px; }
+.tool-live .live-label::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 7px;
   border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent);
   vertical-align: 1px;
 }
-#lidar-demo {
-  display: block; width: 100%; height: 360px;
-  border-radius: 14px; border: 1px solid var(--line);
-}
-.side-stats {
-  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
-  margin: 14px 2px 0; font-size: 0.78rem;
-}
-.side-stats dt { color: var(--muted); }
-.side-stats dd { margin: 0; color: #e8e8e8; text-align: right; font-variant-numeric: tabular-nums; }
-
-/* Linear-style tool cards: whole card is the link, hairline border, soft lift on hover */
+.tool-live .live-stats { bottom: 8px; letter-spacing: 0.06em; color: #b8b8b8; font-variant-numeric: tabular-nums; }
+/* Tool cards: whole card is the link, hairline border, soft lift on hover */
 .tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  padding-bottom: 48px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px; padding-bottom: 40px; max-width: 1080px;
 }
 .tool {
-  display: flex; flex-direction: column;
-  min-height: 230px;
-  padding: 28px 30px;
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid var(--line);
+  display: flex; flex-direction: column; min-height: 180px; padding: 20px 22px; overflow: hidden;
+  border-radius: 10px; border: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
-  color: var(--text);
-  text-decoration: none;
+  color: var(--text); text-decoration: none;
   transition: border-color .2s, background .2s, transform .2s;
 }
 a.tool:hover {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--text); border-color: rgba(255, 255, 255, 0.18);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
   transform: translateY(-2px);
 }
-.tool h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 6px; }
-.tool .meta { font-size: 0.78rem; color: var(--muted); margin: 0 0 16px; }
-.tool p { font-size: 0.92rem; color: #8f8f8f; margin: 0; }
+.tool h2 { font-size: 1.02rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 4px; }
+.tool .meta { font-size: 0.7rem; color: var(--muted); margin: 0 0 12px; }
+.tool p { font-size: 0.82rem; color: #8f8f8f; margin: 0; }
 .tool .todo { color: var(--highlight); font-style: italic; }
-.tool .go { margin-top: auto; padding-top: 24px; font-size: 0.8rem; color: #e8e8e8; }
+.tool .go { margin-top: auto; padding-top: 16px; font-size: 0.74rem; color: #e8e8e8; }
 .tool:hover .go { color: #fff; }
 /* Screenshot inset in the card; tall shots show the top and fade out */
 .tool-shot {
-  margin: 0 0 22px;
-  height: 240px;
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: #161616;
+  margin: 14px 0 0; height: 160px; overflow: hidden; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.06); background: #161616;
 }
 .tool-shot img {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: top;
+  width: 100%; height: 100%; object-fit: cover; object-position: top;
   -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent);
           mask-image: linear-gradient(180deg, #000 65%, transparent);
 }
@@ -258,10 +246,7 @@ a.tool:hover {
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .sw-layout { grid-template-columns: 1fr; gap: 24px; }
-  .sw-side { position: static; }
   .home-map { grid-template-columns: 1fr; }
-  #lidar-demo { height: 220px; }
 }
 @media (max-width: 700px) {
   .site-nav a { margin-left: 16px; }
@@ -270,6 +255,13 @@ a.tool:hover {
   .page { padding-top: 32px; }
   .site-foot { flex-direction: column; align-items: flex-start; }
   .sf-right { text-align: left; }
+  /* Technology page on phones: tighter cards */
+  .tools { gap: 12px; padding-bottom: 24px; }
+  .tool { min-height: 0; padding: 16px 18px; }
+  .tool .meta { margin-bottom: 8px; }
+  .tool .go { padding-top: 10px; }
+  .tool-shot { height: 120px; margin-top: 12px; }
+  .tool-live { height: 130px; margin-top: 12px; }
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: 1fr; max-width: 420px; }

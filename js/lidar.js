@@ -1,4 +1,5 @@
-// Sidebar demo: lidar scan -> Delaunay TIN -> hillshade, looping on a new random terrain.
+// SurfaceMgr card demo: lidar scan -> Delaunay TIN -> hillshade -> stream bank delineation,
+// looping on a new random meandering stream valley.
 (() => {
   const canvas = document.getElementById('lidar-demo');
   if (!canvas) return;
@@ -8,7 +9,7 @@
   const elTris = document.getElementById('lidar-tris');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const N = 260;           // lidar returns per cycle
+  const N = 420;           // lidar returns per cycle
   const Z = 90;             // vertical exaggeration for shading (px per unit height)
   let W, H, terrain, pts, tris, phase, t0, scanY, inserted;
 
@@ -24,18 +25,56 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  // Random terrain: a few gaussian hills plus a gentle tilt, normalized to 0..1
+  // Random stream valley. The channel is a sine-generated curve (the classic meander model:
+  // heading swings as w*sin(2*pi*s/L) along the path), so bends loop back on themselves.
+  // It sits in a floodplain belt between valley walls, sloping downstream. Heights are 0..1.
   function makeTerrain() {
-    const hills = Array.from({ length: 6 }, () => ({
-      x: Math.random(), y: Math.random(),
-      s: 0.08 + Math.random() * 0.18, a: 0.4 + Math.random() * 0.8
+    const R = Math.random, TAU = Math.PI * 2;
+    // Kinoshita curve: sine-generated heading plus a skew term, so bends lean like real ones
+    const js = (R() < 0.5 ? -1 : 1) * (0.02 + R() * 0.03), jf = 0.02 + R() * 0.02;
+    const waves = 1.7 + R() * 0.5, phi = R() * TAU, down = R() < 0.5;
+    let omega = 1.6 + R() * 0.3, path;
+    for (let tries = 0; tries < 10; tries++, omega -= 0.08) {
+      // Mean downstream advance per unit path length is about J0(omega); size the wavelength
+      // so `waves` full wavelengths span the frame
+      const j0 = 1 - omega ** 2 / 4 + omega ** 4 / 64 - omega ** 6 / 2304;
+      const lam = (1.12 * W) / (waves * Math.max(0.2, j0));
+      path = [];
+      let x = -0.06 * W, y = 0, s = 0;
+      const ds = 1.2;
+      while (x < 1.06 * W && path.length < 6000) {
+        const k = (TAU * s) / lam + phi;
+        const vary = 1 + 0.12 * Math.sin(k * 0.37 + 1.3);          // bends differ a little in size
+        const th = omega * vary * Math.sin(k) + omega ** 3 * (js * Math.cos(3 * k) - jf * Math.sin(3 * k));
+        path.push({ x, y }); x += Math.cos(th) * ds; y += Math.sin(th) * ds; s += ds;
+      }
+      const ys = path.map(p => p.y);
+      if (Math.max(...ys) - Math.min(...ys) < 0.6 * H) break;
+    }
+    const ys = path.map(p => p.y), ymin = Math.min(...ys), ymax = Math.max(...ys);
+    const shift = H * (0.5 + (R() - 0.5) * 0.08) - (ymin + ymax) / 2;
+    for (const p of path) p.y += shift;
+    if (!down) path.reverse();                     // path runs upstream -> downstream
+    const axis = (ymin + ymax) / 2 + shift, belt = (ymax - ymin) / 2 + 0.06 * H;
+    const hills = Array.from({ length: 4 }, () => ({
+      x: R() * W, y: R() < 0.5 ? R() * 0.12 * H : (0.88 + R() * 0.12) * H, s: (0.1 + R() * 0.1) * W, a: 0.1 + R() * 0.15
     }));
-    const tilt = Math.random() * Math.PI * 2;
-    return (u, v) => {
-      let z = 0.25 * (Math.cos(tilt) * u + Math.sin(tilt) * v);
-      for (const h of hills) z += h.a * Math.exp(-((u - h.x) ** 2 + (v - h.y) ** 2) / (2 * h.s * h.s));
-      return Math.min(1, Math.max(0, z / 1.6));
+    const smooth = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const z = (u, v) => {
+      const x = u * W, y = v * H;
+      let d2 = Infinity;
+      for (let i = 0; i < path.length; i += 2) { const q = path[i], e = (q.x - x) ** 2 + (q.y - y) ** 2; if (e < d2) d2 = e; }
+      const dc = Math.sqrt(d2) / H;                // distance to channel
+      const da = Math.max(0, Math.abs(y - axis) - belt) / H;   // distance outside the meander belt
+      let h = 0.16 + 0.6 * smooth(0, 0.28, da);                // floodplain, then valley walls
+      h += 0.05 * smooth(0.02, 0.12, dc);                      // low banks along the channel
+      h -= 0.16 * Math.exp(-(dc * dc) / (2 * 0.028 * 0.028));  // channel
+      h += 0.12 * (down ? 1 - u : u);                          // downstream slope
+      for (const k of hills) h += k.a * Math.exp(-((x - k.x) ** 2 + (y - k.y) ** 2) / (2 * k.s * k.s));
+      return Math.min(1, Math.max(0, h));
     };
+    const wph = [R() * TAU, R() * TAU];   // phases for the bank-width wobble
+    return { z, path, wph };
   }
 
   // Elevation ramp: grayscale (red is kept for the scan line and TIN edges)
@@ -84,7 +123,7 @@
     phase = 'scan'; t0 = clock(); scanY = 0;
   }
   function addPoint(x, y) {
-    const z = terrain(x / W, y / H);
+    const z = terrain.z(x / W, y / H);
     pts.push({ x, y, z, born: clock() });
   }
 
@@ -117,7 +156,8 @@
       const per = reduce ? N : 6;
       for (let k = 0; k < per && inserted < pts.length; k++) insert(pts[inserted++]);
       if (inserted >= pts.length) { phase = 'shade'; t0 = now; }
-    } else if (phase === 'shade' && el > 1600) { phase = 'hold'; t0 = now; }
+    } else if (phase === 'shade' && el > 1600) { phase = 'stream'; t0 = now; }
+    else if (phase === 'stream' && el > 1800) { phase = 'hold'; t0 = now; }
     else if (phase === 'hold' && el > 3200) { phase = 'fade'; t0 = now; }
     else if (phase === 'fade' && el > 900) { reset(); }
 
@@ -125,7 +165,7 @@
     ctx.globalAlpha = fadeOut;
 
     // Hillshaded triangles
-    if (phase === 'shade' || phase === 'hold' || phase === 'fade') {
+    if (phase === 'shade' || phase === 'stream' || phase === 'hold' || phase === 'fade') {
       const a = phase === 'shade' ? Math.min(1, el / 1600) : 1;
       ctx.globalAlpha = a * fadeOut;
       for (const t of tris) if (real(t)) {
@@ -150,6 +190,29 @@
       ctx.stroke();
     }
 
+    // Stream banks: traced downstream along the channel as a translucent blue swath between
+    // two bank lines
+    if (phase === 'stream' || phase === 'hold' || phase === 'fade') {
+      const path = terrain.path, hw0 = Math.max(3.5, 0.032 * H), [w1, w2] = terrain.wph;
+      // Half-width wobbles smoothly along the stream (two mixed waves, roughly +/-45%)
+      const hwAt = i => hw0 * (1 + 0.32 * Math.sin(i / 30 + w1) + 0.14 * Math.sin(i / 11 + w2));
+      const prog = phase === 'stream' ? Math.min(1, el / 1800) : 1;
+      const n = Math.max(2, Math.round((path.length - 1) * prog));
+      const left = [], right = [];
+      for (let i = 0; i <= n; i += 2) {
+        const p = path[i], q = path[Math.min(path.length - 1, i + 2)], o = path[Math.max(0, i - 2)];
+        let tx = q.x - o.x, ty = q.y - o.y; const tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+        const hw = hwAt(i);
+        left.push([p.x - ty * hw, p.y + tx * hw]); right.push([p.x + ty * hw, p.y - tx * hw]);
+      }
+      const line = pts => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); };
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      line(left.concat(right.slice().reverse())); ctx.closePath();
+      ctx.fillStyle = `rgba(74,163,255,${0.32 * fadeOut})`; ctx.fill();
+      ctx.strokeStyle = `rgba(140,200,255,${0.95 * fadeOut})`; ctx.lineWidth = 1.1;
+      line(left); ctx.stroke(); line(right); ctx.stroke();
+    }
+
     // Lidar returns, colored by elevation; new ones flash
     if (phase === 'scan' || phase === 'mesh') {
       for (let i = 3; i < pts.length; i++) {
@@ -168,7 +231,7 @@
     ctx.globalAlpha = 1;
 
     const nTri = tris.reduce((n, t) => n + real(t), 0);
-    elStage.textContent = { scan: 'Scanning', mesh: 'Triangulating', shade: 'Hillshading', hold: 'Surface complete', fade: 'Surface complete' }[phase];
+    elStage.textContent = { scan: 'Scanning lidar', mesh: 'Building TIN', shade: 'Hillshading', stream: 'Delineating banks', hold: 'Stream banks delineated', fade: 'Stream banks delineated' }[phase];
     elPts.textContent = (pts.length - 3).toLocaleString();
     elTris.textContent = phase === 'scan' ? '0' : nTri.toLocaleString();
 
