@@ -1,15 +1,27 @@
+/* ZRD Engineering Group site styles.
+   Order: tokens, base, layout, header/nav, home, footer,
+   Services, Technology, project map, utilities, small screens. */
+
+/* ---------- Tokens ---------- */
 :root {
   --bg: #0e0e0e;
-  --bg-2: #0e0e0e;
-  --text: #a8a8a8;
-  --head: #ffffff;
-  --link: #ffffff;
-  --accent: #c81616;
-  --highlight: #e0a43a;
+  --text: #a8a8a8;        /* body copy, captions, footer */
+  --text-hi: #f7f8f8;     /* headings, active nav */
+  --muted: #8a8a8a;       /* nav, labels, meta */
+  --accent: #c81616;      /* brand red */
+  --highlight: #e0a43a;   /* amber: notes, placeholders, contact link */
+  --line: rgba(255, 255, 255, 0.08);
+  --foot-bg: #050505;     /* footer: a step blacker than the page */
   --wrap: 1200px;
+  /* Left/right edge shared by header, page content and footer */
+  --edge: max(24px, calc((100% - var(--wrap)) / 2 + 24px));
 }
 
+/* ---------- Base ---------- */
 * { box-sizing: border-box; }
+
+/* Always reserve the scrollbar's space so short and long pages line up */
+html { scrollbar-gutter: stable; }
 
 body {
   margin: 0;
@@ -22,101 +34,21 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
-a { color: var(--link); }
+a { color: #fff; }
 a:hover { color: #cfcfcf; }
 
-h1, h2, h3 { color: var(--head); font-weight: 600; }
+h1, h2, h3 { color: #fff; font-weight: 600; }
 
+/* ---------- Layout ---------- */
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
-.narrow { max-width: 800px; margin: 0 auto; padding: 0 24px; }
 
-/* Shared nav links (Zara-style: small, uppercase, spaced) */
-.site-nav a {
-  color: #8a8a8a;
-  text-decoration: none;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-left: 26px;
-}
-.site-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+/* Inner pages: main stretches so the footer sits at the bottom of short pages */
+body.sub { display: flex; flex-direction: column; min-height: 100vh; }
+body.sub > main { flex: 1 0 auto; width: 100%; }
+.page { padding-top: 48px; padding-bottom: 24px; }
 
-/* Home: full-screen hero, black-to-gray studio fade */
-body.home { min-height: 100vh; overflow-x: hidden; }
-.hero {
-  position: relative;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse 70% 85% at 62% 42%, #6a6a6a 0%, #3a3a3a 38%, #161616 72%, #050505 100%);
-}
-.home-nav { position: absolute; top: 26px; right: 32px; z-index: 2; }
-.hero-brand { position: absolute; top: 7vh; left: 6vw; }
-.hero-brand h1 { margin: 0; }
-.hero-brand img { width: clamp(260px, 38vw, 620px); }
-.hero-words { margin: 22px 0 0 4px; }
-.hero-words a {
-  color: #e8e8e8; text-decoration: none;
-  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-  margin-right: 26px;
-}
-.hero-words a:hover { color: #fff; }
-.hero-cats {
-  position: absolute; right: 32px; bottom: 9vh;
-  list-style: none; margin: 0; padding: 0; text-align: right;
-}
-.hero-cats li { margin: 0 0 9px; }
-.hero-cats a {
-  color: #8a8a8a; text-decoration: none;
-  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
-}
-.hero-cats a:hover { color: #fff; }
-
-/* Inner pages: slim bar with small logo + nav, simple footer */
-.bar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 32px;
-  background: linear-gradient(180deg, #050505, #141414);
-}
-.bar-brand img { height: 56px; width: auto; }
-/* Shared footer (all pages): plain black, gray info text, amber contact link */
-.site-foot {
-  margin-top: 72px;
-  padding: 48px 6vw 56px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  color: #a8a8a8;
-}
-body.home .site-foot { margin-top: 0; }
-.sf-logo img { width: 220px; }
-.sf-tag { margin: 12px 0 24px; color: #a8a8a8; font-size: 0.78rem; letter-spacing: 0.06em; }
-.sf-list { list-style: none; margin: 0 0 20px; padding: 0; }
-.sf-list li { font-size: 0.85rem; line-height: 1.9; }
-.sf-list a { color: #a8a8a8; text-decoration: none; }
-.sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.sf-cta {
-  display: inline-block; margin-top: 8px;
-  color: var(--highlight); font-size: 0.95rem; font-style: italic; text-decoration: none;
-}
-.sf-cta:hover { color: #f0bd5e; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) { .site-foot { padding: 40px 24px 48px; } }
-
-/* Four cards */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
-  padding-top: 36px;
-  padding-bottom: 56px;
-  max-width: 1040px;
-}
-.card { text-align: center; }
-.card img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
-.card h2 { font-size: 1.05rem; margin: 18px 0 14px; }
-.card p { font-size: 0.85rem; margin: 0 0 1.2em; }
-
-/* Services */
-.services { background: var(--bg-2); padding: 56px 0 48px; }
+/* Page and section titles: light weight with a short rule under them */
 .section-title {
-  text-align: center;
   font-size: 1.6rem;
   font-weight: 400;
   margin: 0 0 28px;
@@ -127,26 +59,167 @@ body.home .site-foot { margin-top: 0; }
   width: 48px;
   height: 1px;
   background: #555;
-  margin: 18px auto 0;
+  margin: 18px 0 0;
 }
-.section-title.left { text-align: left; }
-.section-title.left::after { margin-left: 0; }
-.services h3 { font-size: 0.95rem; margin: 28px 0 12px; }
-.services ul { margin: 0; padding-left: 1.6em; }
-.services li { font-size: 0.9rem; margin-bottom: 2px; }
-.services p { font-size: 0.9rem; }
+.lede { margin: -8px 0 28px; max-width: 760px; font-size: 0.95rem; }
 
-/* Project map */
-.contact-grid {
+/* ---------- Header and nav ---------- */
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-left: 26px;
+}
+.site-nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a[aria-current="page"] { color: var(--text-hi); }
+
+/* Header: blacker band like the footer, about an inch tall */
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 96px;
+  padding: 0 var(--edge);
+  background: var(--foot-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+/* Same logo (ZRD letters only), size and spot on every page */
+.bar-brand img { height: 50px; width: auto; }
+
+/* ---------- Home: photo band (top ~1/4), open space left, project map bottom right ---------- */
+.home-band {
+  height: 25vh; min-height: 160px;
+  /* background: url("img/pedernales-band.jpg") center / cover no-repeat; */
+  background: url("img/pedernales-band.jpg") center 30%;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.home-map {
+  display: grid; grid-template-columns: 11fr 9fr; gap: 40px;
+  align-items: end; align-content: end; padding-bottom: 0;
+}
+.home-map #project-map { height: 380px; }
+
+/* ---------- Footer (all pages) ---------- */
+.site-foot {
+  margin-top: 72px;
+  padding: 48px var(--edge) 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--foot-bg);
+  color: var(--text);
+}
+body.home .site-foot { margin-top: 32px; }
+/* Left: firm and contact details. Right: contact link and copyright, bottom-aligned */
+.site-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.sf-right { text-align: right; }
+/* Type roles: label (firm name, like the nav), body (details), fine print (copyright) */
+.sf-list li { font-size: 0.85rem; }
+.sf-list li.sf-label { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-hi); }
+.sf-copy { margin: 40px 0 0; font-size: 0.75rem; color: var(--muted); }
+.sf-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.sf-left .sf-list:last-child { margin-bottom: 0; }
+.sf-list li { line-height: 1.9; }
+.sf-list a { color: var(--text); text-decoration: none; }
+.sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sf-cta {
+  display: inline-block; margin-top: 8px;
+  color: var(--highlight); font-size: 0.95rem; font-style: italic; text-decoration: none;
+}
+.sf-cta:hover { color: #f0bd5e; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Services ---------- */
+.cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-bottom: 56px;
 }
-.map-label {
-  color: #fff; font-weight: 600; font-size: 0.85rem !important;
-  margin: 0 0 8px !important;
+.card { text-align: center; }
+.card img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
+.card h2 { font-size: 1.05rem; margin: 18px 0 14px; }
+.card p { font-size: 0.85rem; margin: 0 0 1.2em; }
+
+.services { padding: 24px 0 24px; }
+.services h3 { font-size: 0.95rem; margin: 28px 0 12px; }
+.services ul { margin: 0; padding-left: 1.6em; max-width: 800px; }
+.services li { font-size: 0.9rem; margin-bottom: 2px; }
+.services p { font-size: 0.9rem; max-width: 800px; }
+
+/* ---------- Technology ---------- */
+.sw-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
 }
+/* Left sidebar with the live lidar demo */
+.sw-side { position: sticky; top: 24px; align-self: start; }
+.side-label {
+  margin: 0 0 10px; color: var(--muted);
+  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.side-label::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px;
+  border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  vertical-align: 1px;
+}
+#lidar-demo {
+  display: block; width: 100%; height: 360px;
+  border-radius: 14px; border: 1px solid var(--line);
+}
+.side-stats {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
+  margin: 14px 2px 0; font-size: 0.78rem;
+}
+.side-stats dt { color: var(--muted); }
+.side-stats dd { margin: 0; color: #e8e8e8; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Linear-style tool cards: whole card is the link, hairline border, soft lift on hover */
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding-bottom: 48px;
+}
+.tool {
+  display: flex; flex-direction: column;
+  min-height: 230px;
+  padding: 28px 30px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+a.tool:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transform: translateY(-2px);
+}
+.tool h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 6px; }
+.tool .meta { font-size: 0.78rem; color: var(--muted); margin: 0 0 16px; }
+.tool p { font-size: 0.92rem; color: #8f8f8f; margin: 0; }
+.tool .todo { color: var(--highlight); font-style: italic; }
+.tool .go { margin-top: auto; padding-top: 24px; font-size: 0.8rem; color: #e8e8e8; }
+.tool:hover .go { color: #fff; }
+/* Screenshot inset in the card; tall shots show the top and fade out */
+.tool-shot {
+  margin: 0 0 22px;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #161616;
+}
+.tool-shot img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top;
+  -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent);
+          mask-image: linear-gradient(180deg, #000 65%, transparent);
+}
+
+/* ---------- Project map (home page) ---------- */
 #project-map {
   width: 100%;
   height: 440px;
@@ -158,131 +231,45 @@ body.home .site-foot { margin-top: 0; }
   padding: 6px 10px; border-radius: 4px;
 }
 .maplibregl-popup-tip { border-top-color: #222 !important; border-bottom-color: #222 !important; }
-@media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
-@media (max-width: 700px) {
-  .hero-brand { top: 84px; left: 24px; right: 24px; }
-  .home-nav { right: 20px; }
-  .site-nav a { margin-left: 16px; }
-  .hero-words a { display: inline-block; margin: 0 18px 8px 0; }
-  .bar { padding: 14px 18px; }
-  .bar-brand img { height: 42px; }
+/* Dark map controls. The credits box stays visible (OSM/OpenFreeMap license), just muted. */
+.maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
+  background: rgba(14, 14, 14, 0.8);
+  color: var(--muted);
 }
+.maplibregl-ctrl-attrib a { color: var(--text); }
+.maplibregl-ctrl-attrib a:hover { color: #fff; }
+.maplibregl-ctrl-attrib-button { background-color: transparent; filter: invert(0.75); }
+.maplibregl-ctrl-group:not(:empty) {
+  background: #1a1a1a;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.maplibregl-ctrl-group button + button { border-top-color: #333; }
+.maplibregl-ctrl-group button:not(:disabled):hover { background-color: #262626; }
+.maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(0.75); }
 
-/* Software page */
-.intro { text-align: center; padding-top: 24px; padding-bottom: 8px; }
-/* Linear-style cards: whole card is the link, hairline border, soft lift on hover */
-.tools {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 20px;
-  padding-top: 24px;
-  padding-bottom: 72px;
-  max-width: 1120px;
-}
-.tool {
-  display: flex; flex-direction: column;
-  min-height: 230px;
-  padding: 28px 30px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color .2s, background .2s, transform .2s;
-}
-.tool:hover {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  transform: translateY(-2px);
-}
-.tool h2 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; margin: 0 0 6px; }
-.tool .meta { font-size: 0.78rem; color: #8a8a8a; margin: 0 0 16px; }
-.tool p { font-size: 0.92rem; color: #8f8f8f; margin: 0; }
-.tool .todo { color: var(--highlight); font-style: italic; }
-.tool .go { margin-top: auto; padding-top: 24px; font-size: 0.8rem; color: #e8e8e8; }
-.tool:hover .go { color: #fff; }
-.tool { overflow: hidden; }
-/* Screenshot bleeds to the card edges; tall shots show the top and fade out */
-.tool-shot {
-  margin: 0 0 22px;
-  height: 240px;
-  overflow: hidden;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  background: #161616;
-}
-
-/* Software page: left sidebar with the live demo */
-.sw-layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 48px;
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 32px 32px 0;
-}
-.sw-side { position: sticky; top: 24px; align-self: start; }
-.side-label {
-  margin: 0 0 10px; color: #8a8a8a;
-  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
-}
-.side-label::before {
-  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px;
-  border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent);
-  vertical-align: 1px;
-}
-#lidar-demo {
-  display: block; width: 100%; height: 360px;
-  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.side-stats {
-  display: grid; grid-template-columns: auto 1fr; gap: 4px 16px;
-  margin: 14px 2px 0; font-size: 0.78rem;
-}
-.side-stats dt { color: #8a8a8a; }
-.side-stats dd { margin: 0; color: #e8e8e8; text-align: right; font-variant-numeric: tabular-nums; }
-.sw-main .intro { text-align: left; padding-top: 0; }
-.sw-main .tools { max-width: none; padding-top: 16px; }
-@media (max-width: 900px) {
-  .sw-layout { grid-template-columns: 1fr; padding: 24px 18px 0; }
-  .sw-side { position: static; }
-  #lidar-demo { height: 220px; }
-}
-.tool-shot img {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: top;
-  -webkit-mask-image: linear-gradient(180deg, #000 65%, transparent);
-          mask-image: linear-gradient(180deg, #000 65%, transparent);
-}
-
-/* Contact */
-.contact { padding: 48px 0 40px; color: #e0e0e0; }
-.contact p { font-size: 0.9rem; margin: 0 0 1.4em; }
-.btn {
-  display: inline-block;
-  margin: 6px 0 28px;
-  padding: 12px 24px;
-  background: #fff;
-  color: #111;
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.btn:hover { background: #ddd; color: #111; }
-.copy { color: #8a8a8a; font-size: 0.8rem !important; }
-
+/* ---------- Utilities ---------- */
 /* Visible only to screen readers */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-/* Smaller screens */
+/* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .sw-layout { grid-template-columns: 1fr; gap: 24px; }
+  .sw-side { position: static; }
+  .home-map { grid-template-columns: 1fr; }
+  #lidar-demo { height: 220px; }
+}
+@media (max-width: 700px) {
+  .site-nav a { margin-left: 16px; }
+  .bar { height: 72px; padding: 0 18px; }
+  .bar-brand img { height: 36px; }
+  .page { padding-top: 32px; }
+  .site-foot { flex-direction: column; align-items: flex-start; }
+  .sf-right { text-align: left; }
 }
 @media (max-width: 520px) {
   .cards { grid-template-columns: 1fr; max-width: 420px; }

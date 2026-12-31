@@ -1,3 +1,5 @@
 _old_site/
 .claude/
 GIS/
+.vs/
+data/projects.qmd

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /styleguide.html
+Disallow: /pics-test.html
+
+Sitemap: https://zrdeng.com/sitemap.xml
