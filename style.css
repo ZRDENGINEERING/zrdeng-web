@@ -94,7 +94,7 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
 .site-nav a[aria-current="page"] { color: #f7f8f8; }
 
 /* Technology page */
-.page { padding-top: 48px; padding-bottom: 24px; }
+.page { padding-top: 25px; padding-bottom: 24px; }  /* title text lines up with the top of the home cards */
 .page .section-title { font-size: 1.6rem; font-weight: 400; margin: 0 0 28px; text-align: left; }
 .page .section-title::after {
   content: ""; display: block; width: 48px; height: 1px; background: #555; margin: 18px 0 0;
@@ -127,7 +127,7 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
 /* Tool cards: whole card is the link, hairline border, soft lift on hover */
 .tools {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px; padding-bottom: 40px; max-width: 1080px;
+  gap: 16px; padding-bottom: 63px; max-width: 1080px;
 }
 .tool {
   display: flex; flex-direction: column; min-height: 180px; padding: 20px 22px; overflow: hidden;
