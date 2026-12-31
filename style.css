@@ -42,7 +42,7 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
   grid-template-columns: repeat(4, 1fr);
   gap: 32px;
   padding-top: 36px;
-  padding-bottom: 56px;
+  padding-bottom: 32px;
 }
 .card { text-align: center; }
 .card img { aspect-ratio: 1 / 1; object-fit: cover; width: 100%; max-width: 3.5in; margin: 0 auto; }  /* 3.5 in = 336 px */
@@ -65,7 +65,7 @@ h1, h2, h3 { color: var(--head); font-weight: 600; }
 .read-more[aria-expanded="true"] .arrow { transform: rotate(180deg); }
 
 /* Services */
-.services { padding: 24px 0 48px; }
+.services { padding: 24px 0 21px; }
 .section-title {
   text-align: center;
   font-size: 1.6rem;
