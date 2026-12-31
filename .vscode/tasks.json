@@ -2,21 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Export project points",
-      "type": "shell",
-      "command": "(if exist data\\projects.geojson del data\\projects.geojson) & ogr2ogr -f GeoJSON data\\projects.geojson GIS\\PROJ_CLEAN\\PROJ_CLEAN.shp -select City,State -lco RFC7946=YES -lco COORDINATE_PRECISION=5",
-      "options": {
-        "cwd": "${workspaceFolder}",
-        "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "Preview site (http://localhost:8000)",
       "type": "process",
       "command": "python",
-      "args": ["-m", "http.server", "8000"],
-      "options": { "cwd": "${workspaceFolder}" },
+      "args": [
+        "-m",
+        "http.server",
+        "8000"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "isBackground": true,
       "problemMatcher": []
     }

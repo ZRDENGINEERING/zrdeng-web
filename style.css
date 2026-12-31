@@ -1,6 +1,6 @@
 /* ZRD Engineering Group site styles.
    Order: tokens, base, layout, header/nav, home, footer,
-   Services, Technology, project map, utilities, small screens. */
+   Services, Technology, utilities, small screens. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -86,18 +86,13 @@ body.sub > main { flex: 1 0 auto; width: 100%; }
 /* Same logo (ZRD letters only), size and spot on every page */
 .bar-brand img { height: 50px; width: auto; }
 
-/* ---------- Home: photo band (top ~1/4), open space left, project map bottom right ---------- */
+/* ---------- Home: photo band (top ~1/4), open space below ---------- */
 .home-band {
   height: 25vh; min-height: 160px;
   /* background: url("img/pedernales-band.jpg") center / cover no-repeat; */
   background: url("img/pedernales-band.jpg") center 30%;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
-.home-map {
-  display: grid; grid-template-columns: 11fr 9fr; gap: 40px;
-  align-items: end; align-content: end; padding-bottom: 0;
-}
-.home-map #project-map { height: 380px; }
 
 /* ---------- Footer (all pages) ---------- */
 .site-foot {
@@ -122,6 +117,7 @@ body.home .site-foot { margin-top: 32px; }
 /* LinkedIn logo (gray, white on hover) */
 .sf-icon { display: inline-block; padding-top: 4px; }
 .sf-icon svg { display: block; }
+.sf-icon + .sf-icon { margin-left: 14px; }  /* GitHub next to LinkedIn */
 .sf-list a.sf-icon:hover { color: #fff; }
 .sf-list a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .sf-cta {
@@ -207,35 +203,6 @@ a.tool:hover {
           mask-image: linear-gradient(180deg, #000 65%, transparent);
 }
 
-/* ---------- Project map (home page) ---------- */
-#project-map {
-  width: 100%;
-  height: 440px;
-  border: 1px solid #2a2a2a;
-}
-.maplibregl-popup-content {
-  background: #222; color: #fff;
-  font: 600 0.85rem "Open Sans", "Segoe UI", system-ui, sans-serif;
-  padding: 6px 10px; border-radius: 4px;
-}
-.maplibregl-popup-tip { border-top-color: #222 !important; border-bottom-color: #222 !important; }
-/* Dark map controls. The credits box stays visible (OSM/OpenFreeMap license), just muted. */
-.maplibregl-ctrl.maplibregl-ctrl-attrib,
-.maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact {
-  background: rgba(14, 14, 14, 0.8);
-  color: var(--muted);
-}
-.maplibregl-ctrl-attrib a { color: var(--text); }
-.maplibregl-ctrl-attrib a:hover { color: #fff; }
-.maplibregl-ctrl-attrib-button { background-color: transparent; filter: invert(0.75); }
-.maplibregl-ctrl-group:not(:empty) {
-  background: #1a1a1a;
-  box-shadow: 0 0 0 1px var(--line);
-}
-.maplibregl-ctrl-group button + button { border-top-color: #333; }
-.maplibregl-ctrl-group button:not(:disabled):hover { background-color: #262626; }
-.maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(0.75); }
-
 /* ---------- Utilities ---------- */
 /* Visible only to screen readers */
 .sr-only {
@@ -246,7 +213,6 @@ a.tool:hover {
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .home-map { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
   .site-nav a { margin-left: 16px; }
